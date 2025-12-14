@@ -1,0 +1,295 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local workspace = game:GetService("Workspace")
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "CSoulUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = PlayerGui
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 400, 0, 200)
+mainFrame.Position = UDim2.new(0.5, -200, 0.5, -100)
+mainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+mainFrame.BackgroundTransparency = 0.5
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0,12)
+local mainFrameStroke = Instance.new("UIStroke", mainFrame)
+mainFrameStroke.Thickness = 2
+
+local header = Instance.new("Frame", mainFrame)
+header.Size = UDim2.new(1,0,0,40)
+header.BackgroundColor3 = Color3.fromRGB(0,0,0)
+header.BackgroundTransparency = 0.5
+Instance.new("UICorner", header).CornerRadius = UDim.new(0,12)
+local headerStroke = Instance.new("UIStroke", header)
+headerStroke.Thickness = 2
+headerStroke.Transparency = 1
+
+spawn(function()
+	local hue = 0
+	while true do
+		hue = (hue + 1) % 360
+		local color = Color3.fromHSV(hue/360, 1, 1)
+		mainFrameStroke.Color = color
+		headerStroke.Color = color
+		RunService.RenderStepped:Wait()
+	end
+end)
+
+local title = Instance.new("TextLabel", header)
+title.Size = UDim2.new(0, 250, 0, 40)
+title.Position = UDim2.new(0.5, -125, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "CSoul Hub DNS Script"
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.TextScaled = true
+title.Font = Enum.Font.FredokaOne
+title.TextXAlignment = Enum.TextXAlignment.Center
+
+local minimizeBtn = Instance.new("TextButton", header)
+minimizeBtn.Size = UDim2.new(0.1,0,1,0)
+minimizeBtn.Position = UDim2.new(0.8,0,0,0)
+minimizeBtn.BackgroundColor3 = Color3.fromRGB(0,0,0)
+minimizeBtn.BackgroundTransparency = 1
+minimizeBtn.Text = "-"
+minimizeBtn.TextColor3 = Color3.fromRGB(255,255,255)
+minimizeBtn.Font = Enum.Font.FredokaOne
+minimizeBtn.TextScaled = true
+local minStroke = Instance.new("UIStroke", minimizeBtn)
+minStroke.Color = Color3.fromRGB(255,255,255)
+minStroke.Thickness = 1.5
+
+local closeBtn = Instance.new("TextButton", header)
+closeBtn.Size = UDim2.new(0.1,0,1,0)
+closeBtn.Position = UDim2.new(0.9,0,0,0)
+closeBtn.BackgroundColor3 = Color3.fromRGB(0,0,0)
+closeBtn.BackgroundTransparency = 1
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.fromRGB(255,255,255)
+closeBtn.Font = Enum.Font.FredokaOne
+closeBtn.TextScaled = true
+local closeStroke = Instance.new("UIStroke", closeBtn)
+closeStroke.Color = Color3.fromRGB(0,0,0)
+closeStroke.Thickness = 1.5
+
+local function createButton(text,pos,size)
+	local b = Instance.new("TextButton",mainFrame)
+	b.Text = text
+	b.Position = pos
+	b.Size = size
+	b.BackgroundColor3 = Color3.fromRGB(0,0,0)
+	b.BackgroundTransparency = 0.7
+	b.TextColor3 = Color3.fromRGB(255,255,255)
+	b.TextScaled = true
+	b.Font = Enum.Font.FredokaOne
+	Instance.new("UICorner",b).CornerRadius = UDim.new(0,8)
+	local stroke = Instance.new("UIStroke",b)
+	stroke.Color = Color3.fromRGB(0,0,0)
+	stroke.Thickness = 1.5
+	return b
+end
+
+local autoExp = createButton("Auto Exp: Off",UDim2.new(0,20,0,50),UDim2.new(0,120,0,35))
+local autoCoins = createButton("Auto Coins: Off",UDim2.new(0,150,0,50),UDim2.new(0,120,0,35))
+local removeExpBtn = createButton("Remove Exp",UDim2.new(0,280,0,50),UDim2.new(0,120,0,35))
+local tp1 = createButton("Tp Terminal",UDim2.new(0,20,0,95),UDim2.new(0,160,0,35))
+local tp2 = createButton("Tp Droppoint",UDim2.new(0,200,0,95),UDim2.new(0,160,0,35))
+
+local repeatBox = Instance.new("TextBox", mainFrame)
+repeatBox.Size = UDim2.new(0,70,0,25)
+repeatBox.Position = UDim2.new(0,20,0,140)
+repeatBox.Text = "300"
+repeatBox.ClearTextOnFocus = false
+repeatBox.TextColor3 = Color3.fromRGB(0,0,0)
+repeatBox.Font = Enum.Font.FredokaOne
+repeatBox.TextScaled = true
+repeatBox.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Instance.new("UICorner", repeatBox).CornerRadius = UDim.new(0,5)
+
+local repeatLabel = Instance.new("TextLabel", mainFrame)
+repeatLabel.Size = UDim2.new(0,100,0,30)
+repeatLabel.Position = UDim2.new(0,20,0,170)
+repeatLabel.BackgroundTransparency = 1
+repeatLabel.Text = "Repeat\nAmount"
+repeatLabel.TextColor3 = Color3.fromRGB(255,255,255)
+repeatLabel.Font = Enum.Font.FredokaOne
+repeatLabel.TextScaled = true
+
+local removeExpBox = Instance.new("TextBox", mainFrame)
+removeExpBox.Size = UDim2.new(0,70,0,25)
+removeExpBox.Position = UDim2.new(0,200,0,140)
+removeExpBox.Text = "1"
+removeExpBox.ClearTextOnFocus = false
+removeExpBox.TextColor3 = Color3.fromRGB(0,0,0)
+removeExpBox.Font = Enum.Font.FredokaOne
+removeExpBox.TextScaled = true
+removeExpBox.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Instance.new("UICorner", removeExpBox).CornerRadius = UDim.new(0,5)
+
+local removeExpLabel = Instance.new("TextLabel", mainFrame)
+removeExpLabel.Size = UDim2.new(0,140,0,30)
+removeExpLabel.Position = UDim2.new(0,200,0,170)
+removeExpLabel.BackgroundTransparency = 1
+removeExpLabel.Text = "Exp to\nRemove"
+removeExpLabel.TextColor3 = Color3.fromRGB(255,255,255)
+removeExpLabel.Font = Enum.Font.FredokaOne
+removeExpLabel.TextScaled = true
+
+local isExpOn = false
+local isCoinsOn = false
+local isMinimized = false
+local repeatAmount = 300
+local autoCoinsEnabled = false
+
+local function getRoot()
+	local folder = workspace:FindFirstChild("Jeepnies")
+	local jeep = folder and folder:FindFirstChild(LocalPlayer.Name)
+	if jeep then
+		return jeep.PrimaryPart or jeep:FindFirstChildWhichIsA("BasePart")
+	end
+	local char = LocalPlayer.Character
+	return char and char:FindFirstChild("HumanoidRootPart")
+end
+
+local function teleportWithJeep(pos)
+	local root = getRoot()
+	if root then
+		if workspace:FindFirstChild("Jeepnies") and workspace.Jeepnies:FindFirstChild(LocalPlayer.Name) then
+			local jeep = workspace.Jeepnies[LocalPlayer.Name]
+			local r = jeep.PrimaryPart or jeep:FindFirstChildWhichIsA("BasePart")
+			if r then jeep:SetPrimaryPartCFrame(CFrame.new(pos)) return end
+		end
+		root.CFrame = CFrame.new(pos)
+	end
+end
+
+repeatBox.FocusLost:Connect(function()
+	local num = tonumber(repeatBox.Text)
+	if num then
+		repeatAmount = math.clamp(num,50,500)
+		repeatBox.Text = tostring(repeatAmount)
+	end
+end)
+
+-- AUTO EXP TOGGLE
+autoExp.MouseButton1Click:Connect(function()
+	isExpOn = not isExpOn
+	autoExp.Text = isExpOn and "Auto Exp: On" or "Auto Exp: Off"
+end)
+
+-- New Auto Exp Callback
+local settings = { 
+    repeatamount = repeatAmount, 
+    exceptions = {"SayMessageRequest"} 
+}
+
+local mt = getrawmetatable(game)
+local old = mt.__namecall
+setreadonly(mt, false)
+
+mt.__namecall = function(uh, ...)
+    local args = {...}
+    local method = getnamecallmethod()
+
+    for _, v in pairs(settings.exceptions) do
+        if uh.Name == v then
+            return old(uh, ...)
+        end
+    end
+
+    if (method == "FireServer" or method == "InvokeServer") and isExpOn then
+        for i = 1, settings.repeatamount do
+            old(uh, unpack(args))
+        end
+    end
+
+    return old(uh, unpack(args))
+end
+
+setreadonly(mt, true)
+
+-- AUTO COINS
+autoCoins.MouseButton1Click:Connect(function()
+	autoCoinsEnabled = not autoCoinsEnabled
+	autoCoins.Text = autoCoinsEnabled and "Auto Coins: On" or "Auto Coins: Off"
+end)
+
+-- REMOVE EXP
+removeExpBtn.MouseButton1Click:Connect(function()
+	local val = tonumber(removeExpBox.Text) or 1
+	local args = {
+		[1] = {
+			["Value"] = val;
+			["Password"] = 61769062;
+		};
+	}
+	ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("DeductExp"):FireServer(unpack(args))
+end)
+
+-- TELEPORTS
+tp1.MouseButton1Click:Connect(function()
+	teleportWithJeep(Vector3.new(-137.74,17,-3010.95))
+end)
+
+tp2.MouseButton1Click:Connect(function()
+	teleportWithJeep(Vector3.new(1056.62,17,3241.82))
+end)
+
+-- AUTO COINS LOOP
+spawn(function()
+	while true do
+		if autoCoinsEnabled then
+			local playerName = game.Players.LocalPlayer.Name
+			local args = {
+				[1] = {
+					["PassengerValues"] = workspace:WaitForChild("Jeepnies", 9e9)
+												 :WaitForChild(playerName, 9e9)
+												 :WaitForChild("PassengerValues", 9e9);
+					["Password"] = 576780695;
+					["Main"] = true;
+					["Value"] = 300;
+				};
+			}
+			ReplicatedStorage:WaitForChild("Remotes", 9e9)
+				:WaitForChild("RecieveCoin", 9e9)
+				:FireServer(unpack(args))
+		end
+		task.wait()
+	end
+end)
+
+-- MINIMIZE BUTTON
+minimizeBtn.MouseButton1Click:Connect(function()
+	local targetSize
+	if isMinimized then
+		targetSize = UDim2.new(0,400,0,200)
+		headerStroke.Transparency = 1
+		for _,v in pairs({autoExp, autoCoins, removeExpBtn, tp1, tp2, repeatBox, removeExpBox, repeatLabel, removeExpLabel}) do
+			v.Visible = true
+		end
+	else
+		targetSize = UDim2.new(0,400,0,40)
+		headerStroke.Transparency = 0
+		for _,v in pairs({autoExp, autoCoins, removeExpBtn, tp1, tp2, repeatBox, removeExpBox, repeatLabel, removeExpLabel}) do
+			v.Visible = false
+		end
+	end
+	local tween = TweenService:Create(mainFrame, TweenInfo.new(0.3), {Size = targetSize})
+	tween:Play()
+	isMinimized = not isMinimized
+end)
+
+-- CLOSE BUTTON
+closeBtn.MouseButton1Click:Connect(function()
+	screenGui:Destroy()
+end)
+
+-- DRAG
+mainFrame.Active = true
+mainFrame.Draggable = true
